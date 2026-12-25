@@ -24,3 +24,8 @@ The existing Supabase schema migration defines `repository_connections.encrypted
 - Review proposed file content and explicitly approve individual commits
 
 GitHub is the first supported provider. Other Git hosting platforms, durable saved chat/session UI, multi-file diff visualization, branch selection, and automated test execution remain follow-on work. AI output must be reviewed before applying, especially for security-sensitive files.
+
+
+## Deployment note
+
+The Vercel project is configured for Next.js. Supabase public URL/key and the AES token-encryption key have been configured as Vercel environment variables for production, preview and development. Trigger a fresh deployment after environment changes.
