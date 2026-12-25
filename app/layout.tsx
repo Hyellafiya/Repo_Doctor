@@ -1,0 +1,1 @@
+import "./globals.css";import type {Metadata} from "next";export const metadata:Metadata={title:"Repo Doctor — AI Repository Engineer",description:"Understand, improve and safely maintain your codebase with Repo Doctor."};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}

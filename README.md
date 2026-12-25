@@ -1,29 +1,39 @@
-# RepoDoctor — rebuilt production MVP
+# Repo Doctor
 
-RepoDoctor scans public GitHub repositories, combines deterministic checks with OpenRouter AI analysis, and provides evidence, prescriptions, an X-Ray view and AI Quick Help.
+Repo Doctor is an AI-assisted repository workspace with Supabase authentication, GitHub/GitLab/Bitbucket connections, repository browsing, code editing, AI analysis, proposed patch review, and explicit approval before repository writes.
 
-## Important: existing OpenRouter key
+## Vercel environment variables
 
-Keep your existing `OPENROUTER_API_KEY` in Vercel. Do not paste the secret into `index.html` or `script.js`.
+- `NEXT_PUBLIC_SUPABASE_URL` (or `SUPABASE_URL`)
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`)
+- `OPENROUTER_API_KEY`
+- `OPENROUTER_MODEL` (optional; defaults to `openrouter/free`)
+- `REPO_TOKEN_ENCRYPTION_KEY` (base64-encoded 32-byte key; generate with `openssl rand -base64 32`)
+- `NEXT_PUBLIC_SITE_URL=https://repodoctor-five.vercel.app`
+- `GITLAB_CLIENT_ID` and `GITLAB_CLIENT_SECRET` for GitLab OAuth
+- `BITBUCKET_CLIENT_ID` and `BITBUCKET_CLIENT_SECRET` for Bitbucket OAuth
 
-Vercel Environment Variables:
-- `OPENROUTER_API_KEY` = your existing OpenRouter key
-- `OPENROUTER_MODEL` = your existing model if you already use one; otherwise `openrouter/free`
-- `NEXT_PUBLIC_APP_URL` = `https://repodoctor-five.vercel.app`
+See [Provider setup](docs/PROVIDER_SETUP.md) for OAuth application setup and exact callback URLs.
 
-OpenRouter uses an OpenAI-compatible chat completions endpoint and authenticates with a Bearer API key.
+## Capabilities
 
-## Deploy
+- Email/password authentication through Supabase.
+- Connect GitHub through the Supabase GitHub OAuth provider; connect GitLab and Bitbucket through direct OAuth authorization-code flows.
+- List repositories, branches, and repository files across all three providers.
+- Read and edit text files in the workspace.
+- Ask, analyse, plan, and request AI-generated edits through OpenRouter.
+- Run the three-stage engineering agent: create a plan, inspect additional repository files, draft a patch, and independently review it.
+- View line-level changes and approve individual file writes.
+- Save and restore AI sessions.
+- Dispatch the included GitHub Actions validation workflow for GitHub repositories.
 
-Replace the files in your existing RepoDoctor GitHub repository, commit and push. Vercel should deploy the new commit automatically.
+## Security model
 
-## What was fixed
+Provider access tokens are sealed server-side and are never returned to browser code. All provider API routes require an authenticated Supabase session. AI proposals are not committed automatically; users approve each file write. The agent does not execute arbitrary shell commands or claim that suggested tests have run.
 
-- Diagnose button has a direct event handler and Enter-key support.
-- GitHub repository parsing and error messages are explicit.
-- `/api/analyze` and `/api/chat` are production serverless endpoints.
-- Existing OpenRouter secret stays server-side.
-- Options drawer has open, close, backdrop and Escape handling.
-- Share uses native Web Share when available and clipboard fallback otherwise.
-- Report export/copy and rescan are wired.
-- Previous local report can be restored.
+## Current limitations
+
+- GitHub Actions dispatch and CI status reporting are GitHub-only.
+- GitLab and Bitbucket CI status integrations are not yet included.
+- Directory APIs currently read the first provider page; very large repositories may need pagination.
+- The agent proposes reviewed changes; it does not autonomously execute untrusted code or tests.
