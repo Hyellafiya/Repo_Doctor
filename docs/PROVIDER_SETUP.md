@@ -20,7 +20,7 @@ Create a GitLab OAuth application with these redirect URI(s):
 - Production: `https://repodoctor-five.vercel.app/api/connections/gitlab/callback`
 - Preview: use the exact Vercel preview domain plus `/api/connections/gitlab/callback` when testing preview deployments.
 
-Enable the authorization-code flow and grant `read_api`, `read_repository`, and `write_repository`. Add these Vercel environment variables:
+Enable the authorization-code flow and grant `read_api`, `read_repository`, `write_repository`, and `api` (for creating pipelines). Add these Vercel environment variables:
 - `GITLAB_CLIENT_ID`
 - `GITLAB_CLIENT_SECRET`
 
@@ -28,7 +28,7 @@ Enable the authorization-code flow and grant `read_api`, `read_repository`, and 
 Create a Bitbucket OAuth consumer. Configure callback URL:
 `https://repodoctor-five.vercel.app/api/connections/bitbucket/callback`
 
-Grant repository read and write permissions. Add these Vercel environment variables:
+Grant repository read and write permissions and Pipelines read/write access. Add these Vercel environment variables:
 - `BITBUCKET_CLIENT_ID`
 - `BITBUCKET_CLIENT_SECRET`
 
