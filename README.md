@@ -1,29 +1,14 @@
-# RepoDoctor — rebuilt production MVP
+# Repo Doctor
 
-RepoDoctor scans public GitHub repositories, combines deterministic checks with OpenRouter AI analysis, and provides evidence, prescriptions, an X-Ray view and AI Quick Help.
+AI-assisted repository workspace. Features in this branch: Supabase email authentication, GitHub OAuth, repository selection, file tree and file editor, explicit commit to a new branch, AI analysis and AI chat through server-side OpenRouter endpoints, and saved analysis records.
 
-## Important: existing OpenRouter key
+## Vercel environment
+- `OPENROUTER_API_KEY` (server-side secret; never expose it in browser code)
+- `OPENROUTER_MODEL` (optional; defaults to `openrouter/auto`)
+- `APP_URL` (optional; deployed app URL)
 
-Keep your existing `OPENROUTER_API_KEY` in Vercel. Do not paste the secret into `index.html` or `script.js`.
+## Supabase
+Project ref: `gaunehnjuumwjgyguejv`. The schema migration is tracked under `supabase/migrations/`. Configure Email auth and GitHub OAuth in Supabase Auth. Add the deployed URL to the Supabase redirect allow-list. The browser uses the Supabase publishable key only.
 
-Vercel Environment Variables:
-- `OPENROUTER_API_KEY` = your existing OpenRouter key
-- `OPENROUTER_MODEL` = your existing model if you already use one; otherwise `openrouter/free`
-- `NEXT_PUBLIC_APP_URL` = `https://repodoctor-five.vercel.app`
-
-OpenRouter uses an OpenAI-compatible chat completions endpoint and authenticates with a Bearer API key.
-
-## Deploy
-
-Replace the files in your existing RepoDoctor GitHub repository, commit and push. Vercel should deploy the new commit automatically.
-
-## What was fixed
-
-- Diagnose button has a direct event handler and Enter-key support.
-- GitHub repository parsing and error messages are explicit.
-- `/api/analyze` and `/api/chat` are production serverless endpoints.
-- Existing OpenRouter secret stays server-side.
-- Options drawer has open, close, backdrop and Escape handling.
-- Share uses native Web Share when available and clipboard fallback otherwise.
-- Report export/copy and rescan are wired.
-- Previous local report can be restored.
+## Limitations
+GitHub is the implemented repository provider. GitLab, Bitbucket and Azure DevOps adapters are not yet implemented. AI analysis is advisory, not a test runner. File edits are committed to a new branch; automated PR creation, sandbox execution, and merge approval are not yet implemented. Review all changes before merging.
